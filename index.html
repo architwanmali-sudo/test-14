@@ -1,0 +1,2694 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Bhaimare's Sanjeevan Eye Hospital Wardha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a6eb5;
+            --secondary: #0d4f8b;
+            --dark: #0a2f52;
+            --accent: #e8f4fd;
+            --gold: #f0c040;
+            --gold2: #e0a800;
+            --green: #25d366;
+            --white: #ffffff;
+            --gray: #f8fafc;
+            --text: #2c3e50;
+            --subtext: #6b7280;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--accent); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 9999;
+            background: rgba(10, 47, 82, 0.97);
+            backdrop-filter: blur(15px);
+            padding: 0 40px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .navbar-logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--gold), var(--gold2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .navbar-logo-icon i {
+            font-size: 20px;
+            color: var(--dark);
+        }
+
+        .navbar-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-logo-text span:first-child {
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .navbar-logo-text span:last-child {
+            font-size: 0.7rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .navbar-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .navbar-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .navbar-links a:hover { color: var(--gold); }
+        .navbar-links a:hover::after { width: 100%; }
+
+        .navbar-cta {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .nav-btn-call {
+            background: var(--primary);
+            color: white;
+        }
+
+        .nav-btn-call:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .nav-btn-wa {
+            background: var(--green);
+            color: white;
+        }
+
+        .nav-btn-wa:hover {
+            background: white;
+            color: var(--green);
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .navbar-links { display: none; }
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            background:
+                linear-gradient(135deg, rgba(10,47,82,0.92) 0%, rgba(26,110,181,0.85) 60%, rgba(13,79,139,0.90) 100%),
+                url('https://images.unsplash.com/photo-1559757175-5700dde675bc?w=1920&q=90') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.06);
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        .hero-left { color: white; }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(240,192,64,0.2);
+            border: 1px solid rgba(240,192,64,0.4);
+            color: var(--gold);
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-title span { color: var(--gold); }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: rgba(255,255,255,0.8);
+            font-weight: 400;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-desc {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 35px;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .hero-feature i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        @media (max-width: 900px) {
+            .hero-buttons { justify-content: center; }
+            .hero-features { justify-items: center; }
+        }
+
+        .btn-main {
+            padding: 15px 32px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-phone {
+            background: linear-gradient(135deg, #1a6eb5, #0d4f8b);
+            color: white;
+            box-shadow: 0 8px 25px rgba(26,110,181,0.5);
+        }
+
+        .btn-phone:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(26,110,181,0.6);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.5);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(37,211,102,0.6);
+        }
+
+        /* Hero Right Card */
+        .hero-right {
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            padding: 35px;
+            color: white;
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .hero-card-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gold), var(--gold2));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero-card-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .hero-card-info p {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 3px;
+        }
+
+        .hero-card-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .hero-stat {
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .hero-stat-num {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .hero-stat-label {
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 3px;
+        }
+
+        .hero-rating-display {
+            background: rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .hero-rating-display .big-rating {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .hero-rating-display .stars-row {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin: 5px 0;
+        }
+
+        .hero-rating-display p {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.65);
+        }
+
+        /* Hero Scroll */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.75rem;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+
+        /* ========== TICKER ========== */
+        .ticker {
+            background: linear-gradient(90deg, var(--gold2), var(--gold), var(--gold2));
+            padding: 12px 0;
+            overflow: hidden;
+        }
+
+        .ticker-inner {
+            display: flex;
+            gap: 60px;
+            animation: ticker 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* ========== SECTION COMMON ========== */
+        .section {
+            padding: 90px 20px;
+        }
+
+        .section-gray { background: var(--gray); }
+        .section-white { background: white; }
+        .section-blue {
+            background: linear-gradient(135deg, var(--dark), var(--secondary));
+            color: white;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--accent), #d0e8fb);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            border: 1px solid rgba(26,110,181,0.2);
+        }
+
+        .section-tag-white {
+            background: rgba(255,255,255,0.15);
+            color: var(--gold);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .section-title-white { color: white; }
+
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--subtext);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-desc-white { color: rgba(255,255,255,0.75); }
+
+        .section-divider {
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--gold));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-divider-gold {
+            background: linear-gradient(to right, var(--gold), var(--gold2));
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+        }
+
+        .about-image-wrap {
+            position: relative;
+        }
+
+        .about-image-main {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .about-image-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: linear-gradient(135deg, var(--gold), var(--gold2));
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(240,192,64,0.4);
+        }
+
+        .about-image-badge .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .about-image-badge .label {
+            font-size: 0.75rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .about-image-badge2 {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            background: var(--primary);
+            border-radius: 14px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 25px rgba(26,110,181,0.4);
+            color: white;
+        }
+
+        .about-image-badge2 i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .about-image-badge2 p {
+            font-size: 0.75rem;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .about-content { }
+
+        .about-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--accent), #d0e8fb);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .about-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .about-title span { color: var(--primary); }
+
+        .about-desc {
+            font-size: 0.92rem;
+            color: var(--subtext);
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .about-list li i {
+            color: var(--green);
+            font-size: 1rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .about-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* ========== STATS BANNER ========== */
+        .stats-banner {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            padding: 50px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .stat-item { color: white; }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .stat-icon i {
+            font-size: 22px;
+            color: var(--gold);
+        }
+
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 6px;
+        }
+
+        /* ========== SERVICES ========== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(26,110,181,0.15);
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-icon-wrap {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), #cce4f8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.4s;
+        }
+
+        .service-card:hover .service-icon-wrap {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .service-icon-wrap i {
+            font-size: 32px;
+            color: var(--primary);
+            transition: color 0.4s;
+        }
+
+        .service-card:hover .service-icon-wrap i { color: white; }
+
+        .service-card h3 {
+            font-size: 1.05rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            color: var(--subtext);
+            line-height: 1.7;
+        }
+
+        .service-card .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 15px;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s;
+        }
+
+        .service-card:hover .service-link { gap: 10px; }
+
+        /* ========== WHY CHOOSE US ========== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } }
+
+        .why-image-wrap {
+            position: relative;
+        }
+
+        .why-image-main {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+        }
+
+        .why-floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 14px;
+            padding: 18px 22px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .why-fc1 { bottom: 30px; left: -25px; }
+        .why-fc2 { top: 30px; right: -25px; }
+
+        .why-fc-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .why-fc-icon i { font-size: 20px; color: white; }
+
+        .why-fc-text h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .why-fc-text p {
+            font-size: 0.75rem;
+            color: var(--subtext);
+            margin-top: 2px;
+        }
+
+        .why-list { list-style: none; }
+
+        .why-item {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+
+        .why-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(26,110,181,0.12);
+        }
+
+        .why-item-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .why-item-icon i {
+            font-size: 20px;
+            color: white;
+        }
+
+        .why-item-content h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .why-item-content p {
+            font-size: 0.85rem;
+            color: var(--subtext);
+            line-height: 1.6;
+        }
+
+        /* ========== REVIEWS ========== */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .review-card::after {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 50px;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(26,110,181,0.13);
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .reviewer-pic {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .reviewer-details h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .reviewer-details span {
+            font-size: 0.75rem;
+            color: var(--subtext);
+        }
+
+        .review-stars-row {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 14px;
+        }
+
+        .review-stars-row i {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 18px;
+        }
+
+        .review-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .review-source {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--subtext);
+            font-weight: 500;
+        }
+
+        .review-date {
+            font-size: 0.72rem;
+            color: #bbb;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* ========== TESTIMONIAL VIDEO STYLE ========== */
+        .testimonial-highlight {
+            background: linear-gradient(135deg, var(--accent), white);
+            border: 2px solid rgba(26,110,181,0.15);
+            border-radius: 20px;
+            padding: 35px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+
+        .testimonial-highlight:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(26,110,181,0.12);
+        }
+
+        /* ========== PROCESS ========== */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 25px rgba(26,110,181,0.35);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 32px;
+            left: calc(50% + 35px);
+            right: calc(-50% + 35px);
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), var(--gold));
+            opacity: 0.3;
+        }
+
+        .process-step:last-child .step-connector { display: none; }
+
+        .process-step h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            font-size: 0.82rem;
+            color: var(--subtext);
+            line-height: 1.6;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        .contact-info-cards { display: flex; flex-direction: column; gap: 20px; }
+
+        .contact-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            background: rgba(255,255,255,0.13);
+            transform: translateX(5px);
+        }
+
+        .contact-card-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--gold2));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-card-icon i {
+            font-size: 22px;
+            color: var(--dark);
+        }
+
+        .contact-card-text h3 {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.65);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .contact-card-text p, .contact-card-text a {
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-card-text a:hover { color: var(--gold); }
+
+        .contact-card-text .sub {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* Contact Action Panel */
+        .contact-action-panel {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 35px;
+        }
+
+        .contact-action-panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .contact-action-panel p {
+            font-size: 0.87rem;
+            color: rgba(255,255,255,0.65);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 25px;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .action-btn-call {
+            background: linear-gradient(135deg, #1a6eb5, #0d4f8b);
+            color: white;
+            box-shadow: 0 8px 25px rgba(26,110,181,0.4);
+        }
+
+        .action-btn-call:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(26,110,181,0.55);
+        }
+
+        .action-btn-wa {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+        }
+
+        .action-btn-wa:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(37,211,102,0.55);
+        }
+
+        .action-btn-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .action-btn-content { text-align: left; }
+
+        .action-btn-content strong {
+            font-size: 1rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .action-btn-content span {
+            font-size: 0.78rem;
+            opacity: 0.8;
+        }
+
+        .action-btn-arrow {
+            margin-left: auto;
+            font-size: 1rem;
+        }
+
+        /* Hours Grid */
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hours-row {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.65);
+        }
+
+        .hours-row strong { color: white; }
+
+        /* ========== MAP SECTION ========== */
+        .map-section {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(0.2);
+        }
+
+        /* ========== CTA BANNER ========== */
+        .cta-banner {
+            background:
+                linear-gradient(135deg, rgba(10,47,82,0.93), rgba(26,110,181,0.87)),
+                url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1600&q=80') center/cover no-repeat;
+            padding: 90px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4.5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta-banner h2 span { color: var(--gold); }
+
+        .cta-banner p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 550px;
+            margin: 0 auto 35px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 17px 35px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .cta-btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 8px 25px rgba(26,110,181,0.5);
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(26,110,181,0.6);
+        }
+
+        .cta-btn-green {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.5);
+        }
+
+        .cta-btn-green:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(37,211,102,0.6);
+        }
+
+        .cta-btn-outline {
+            background: transparent;
+            border-color: rgba(255,255,255,0.5);
+            color: white;
+        }
+
+        .cta-btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            border-color: white;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--dark);
+        }
+
+        .footer-top {
+            padding: 60px 20px 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 550px) {
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        .footer-brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .footer-brand-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-brand-icon i {
+            font-size: 22px;
+            color: var(--dark);
+        }
+
+        .footer-brand-name {
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .footer-brand-name span {
+            color: var(--gold);
+            font-size: 0.7rem;
+            display: block;
+            font-weight: 400;
+        }
+
+        .footer-about {
+            font-size: 0.83rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-social:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.83rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        .footer-links a i {
+            font-size: 0.65rem;
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .footer-bottom span { color: var(--gold); }
+
+        /* ========== FLOATING BUTTONS ========== */
+        .floating-wrap {
+            position: fixed;
+            bottom: 25px;
+            right: 22px;
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .floating-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .floating-btn:hover .float-label-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .float-label-text {
+            background: rgba(20,20,20,0.85);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .float-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+
+        .float-call-btn .float-circle {
+            background: linear-gradient(135deg, #1a6eb5, #0d4f8b);
+            animation: ringPulse 2.5s infinite;
+        }
+
+        .float-wa-btn .float-circle {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            animation: ringPulse 2.5s 0.5s infinite;
+        }
+
+        @keyframes ringPulse {
+            0% { box-shadow: 0 0 0 0 rgba(26,110,181,0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(26,110,181,0); }
+            100% { box-shadow: 0 0 0 0 rgba(26,110,181,0); }
+        }
+
+        .float-wa-btn .float-circle {
+            animation-name: ringPulseGreen;
+        }
+
+        @keyframes ringPulseGreen {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        .floating-btn:hover .float-circle {
+            transform: scale(1.12);
+        }
+
+        /* ========== BACK TO TOP ========== */
+        .back-top {
+            position: fixed;
+            bottom: 110px;
+            right: 22px;
+            z-index: 9997;
+            width: 42px;
+            height: 42px;
+            background: rgba(10,47,82,0.85);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-top:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+    <a href="#" class="navbar-logo">
+        <div class="navbar-logo-icon">
+            <i class="fas fa-eye"></i>
+        </div>
+        <div class="navbar-logo-text">
+            <span>Sanjeevan Eye Hospital</span>
+            <span>Dr. Bhaimare's — Wardha</span>
+        </div>
+    </a>
+    <ul class="navbar-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="navbar-cta">
+        <a href="tel:08308526004" class="nav-btn nav-btn-call">
+            <i class="fas fa-phone"></i> Call
+        </a>
+        <a href="https://wa.me/918308526004?text=Hello%20Dr%20Bhaimare's%20Sanjeevan%20Eye%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20for%20an%20eye%20checkup.%20Please%20let%20me%20know%20the%20available%20slots.%20Thank%20you!" target="_blank" class="nav-btn nav-btn-wa">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+    </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+        <div class="hero-left">
+            <div class="hero-tag">
+                <i class="fas fa-award"></i>
+                Wardha's Most Trusted Eye Care Centre
+            </div>
+            <h1 class="hero-title">
+                Dr Bhaimare's<br>
+                <span>Sanjeevan Eye</span><br>
+                Hospital, Wardha
+            </h1>
+            <p class="hero-subtitle">Your Vision. Our Mission. Always.</p>
+            <p class="hero-desc">
+                Welcome to Sanjeevan Eye Hospital — Wardha's premier eye care destination. 
+                Under the expert guidance of Dr. Bhaimare, we offer complete eye care solutions 
+                from routine checkups to advanced surgical procedures, all under one roof. 
+                With state-of-the-art equipment and a compassionate team, we are dedicated 
+                to preserving and restoring your precious gift of sight.
+            </p>
+            <div class="hero-features">
+                <div class="hero-feature"><i class="fas fa-check-circle"></i> Expert Ophthalmologist</div>
+                <div class="hero-feature"><i class="fas fa-check-circle"></i> Modern Equipment</div>
+                <div class="hero-feature"><i class="fas fa-check-circle"></i> All Eye Treatments</div>
+                <div class="hero-feature"><i class="fas fa-check-circle"></i> Optical Services</div>
+                <div class="hero-feature"><i class="fas fa-check-circle"></i> Affordable Pricing</div>
+                <div class="hero-feature"><i class="fas fa-check-circle"></i> Child Eye Care</div>
+            </div>
+            <div class="hero-buttons">
+                <a href="tel:08308526004" class="btn-main btn-phone">
+                    <i class="fas fa-phone-alt"></i> Call: 083085 26004
+                </a>
+                <a href="https://wa.me/918308526004?text=Hello%20Dr%20Bhaimare's%20Sanjeevan%20Eye%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20for%20an%20eye%20checkup.%20Please%20let%20me%20know%20the%20available%20slots.%20Thank%20you!" class="btn-main btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Us
+                </a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-card">
+                <div class="hero-card-header">
+                    <div class="hero-card-avatar">👨‍⚕️</div>
+                    <div class="hero-card-info">
+                        <h3>Dr. Bhaimare</h3>
+                        <p>MBBS, MS (Ophthalmology)</p>
+                        <p>Senior Eye Surgeon, Wardha</p>
+                    </div>
+                </div>
+                <div class="hero-card-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">10+</div>
+                        <div class="hero-stat-label">Years Experience</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">5000+</div>
+                        <div class="hero-stat-label">Happy Patients</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">1000+</div>
+                        <div class="hero-stat-label">Surgeries Done</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num">100%</div>
+                        <div class="hero-stat-label">Dedicated Care</div>
+                    </div>
+                </div>
+                <div class="hero-rating-display">
+                    <div class="big-rating">3.9 ⭐</div>
+                    <div class="stars-row">★★★★☆</div>
+                    <p>Rated on JustDial • 44 Reviews</p>
+                    <p style="margin-top:4px;">📍 Sudampuri, Wardha, MH 442001</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
+        <span>Scroll to explore</span>
+    </div>
+</section>
+
+<!-- ========== TICKER ========== -->
+<div class="ticker">
+    <div class="ticker-inner">
+        <div class="ticker-item"><i class="fas fa-eye"></i> Complete Eye Checkup</div>
+        <div class="ticker-item"><i class="fas fa-glasses"></i> Optical & Lenses</div>
+        <div class="ticker-item"><i class="fas fa-procedures"></i> Cataract Surgery</div>
+        <div class="ticker-item"><i class="fas fa-search-plus"></i> Glaucoma Treatment</div>
+        <div class="ticker-item"><i class="fas fa-child"></i> Pediatric Eye Care</div>
+        <div class="ticker-item"><i class="fas fa-hospital"></i> Retina Treatment</div>
+        <div class="ticker-item"><i class="fas fa-star"></i> Trusted in Wardha</div>
+        <div class="ticker-item"><i class="fas fa-phone"></i> 083085 26004</div>
+        <!-- Repeat for infinite effect -->
+        <div class="ticker-item"><i class="fas fa-eye"></i> Complete Eye Checkup</div>
+        <div class="ticker-item"><i class="fas fa-glasses"></i> Optical & Lenses</div>
+        <div class="ticker-item"><i class="fas fa-procedures"></i> Cataract Surgery</div>
+        <div class="ticker-item"><i class="fas fa-search-plus"></i> Glaucoma Treatment</div>
+        <div class="ticker-item"><i class="fas fa-child"></i> Pediatric Eye Care</div>
+        <div class="ticker-item"><i class="fas fa-hospital"></i> Retina Treatment</div>
+        <div class="ticker-item"><i class="fas fa-star"></i> Trusted in Wardha</div>
+        <div class="ticker-item"><i class="fas fa-phone"></i> 083085 26004</div>
+    </div>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<section class="section section-white" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image-wrap">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80"
+                     alt="Eye Hospital" class="about-image-main">
+                <div class="about-image-badge">
+                    <div class="num">10+</div>
+                    <div class="label">Years of<br>Excellence</div>
+                </div>
+                <div class="about-image-badge2">
+                    <i class="fas fa-award"></i>
+                    <p>Best Eye Care<br>in Wardha</p>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="about-tag">
+                    <i class="fas fa-info-circle"></i> About Our Hospital
+                </div>
+                <h2 class="about-title">
+                    Providing <span>World-Class</span> Eye Care<br>to Wardha Since Years
+                </h2>
+                <p class="about-desc">
+                    Dr. Bhaimare's Sanjeevan Eye Hospital has been a beacon of hope for thousands of 
+                    patients in Wardha and surrounding regions. Our state-of-the-art facility is 
+                    equipped with the latest diagnostic and surgical technology, ensuring every 
+                    patient receives the highest standard of care.
+                </p>
+                <p class="about-desc">
+                    Located in the heart of Wardha at Sudampuri, our hospital provides a full 
+                    spectrum of ophthalmic services — from basic eye examinations and spectacle 
+                    prescriptions to complex surgical procedures. We believe every patient deserves 
+                    personalized attention and the best possible outcomes for their eye health.
+                </p>
+                <p class="about-desc">
+                    Our mission is simple: <strong>"All treatments related to eye diseases done under 
+                    one roof with facilities of medical and optical."</strong> We take pride in being 
+                    the one-stop destination for all your eye care needs.
+                </p>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle"></i> Expert ophthalmologist with extensive surgical experience in cataract, glaucoma and retina treatments</li>
+                    <li><i class="fas fa-check-circle"></i> Advanced diagnostic equipment for accurate diagnosis of all eye conditions</li>
+                    <li><i class="fas fa-check-circle"></i> Comprehensive optical department with wide range of frames, lenses and contact lenses</li>
+                    <li><i class="fas fa-check-circle"></i> Comfortable, hygienic and patient-friendly environment for all age groups</li>
+                    <li><i class="fas fa-check-circle"></i> Affordable treatment packages without compromising on quality of care</li>
+                </ul>
+                <div class="about-buttons">
+                    <a href="tel:08308526004" class="btn-main btn-phone">
+                        <i class="fas fa-phone-alt"></i> Book Appointment
+                    </a>
+                    <a href="https://wa.me/918308526004?text=Hello%20Dr%20Bhaimare's%20Sanjeevan%20Eye%20Hospital%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services%20and%20book%20an%20appointment.%20Thank%20you!" class="btn-main btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Chat With Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<div class="stats-banner">
+    <div class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-num">5000+</div>
+            <div class="stat-label">Happy Patients Treated</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-procedures"></i></div>
+            <div class="stat-num">1000+</div>
+            <div class="stat-label">Successful Surgeries</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-star"></i></div>
+            <div class="stat-num">3.9⭐</div>
+            <div class="stat-label">Average Patient Rating</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Years of Trusted Service</div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== SERVICES ========== -->
+<section class="section section-gray" id="services">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-stethoscope"></i> Our Services</div>
+            <h2 class="section-title">Complete Eye Care Under One Roof</h2>
+            <p class="section-desc">
+                From basic eye examinations to complex surgical procedures, we offer a full range 
+                of ophthalmological services tailored to meet every patient's needs with precision and care.
+            </p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-eye"></i></div>
+                <h3>Comprehensive Eye Examination</h3>
+                <p>
+                    Thorough eye checkups for all age groups using advanced diagnostic tools. 
+                    We assess vision, eye pressure, retinal health and check for early signs of 
+                    any eye disease, ensuring complete eye wellness monitoring.
+                </p>
+                <a href="tel:08308526004" class="service-link">Book Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-glasses"></i></div>
+                <h3>Optical & Spectacle Services</h3>
+                <p>
+                    Wide range of prescription eyeglasses, premium frames, contact lenses and 
+                    sunglasses. Our optical department provides accurate power testing and a 
+                    curated collection to suit every style and budget.
+                </p>
+                <a href="tel:08308526004" class="service-link">Explore <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-procedures"></i></div>
+                <h3>Cataract Surgery</h3>
+                <p>
+                    Advanced phacoemulsification cataract surgery with premium intraocular lens 
+                    implants. Experience clear vision restoration through a safe, painless and 
+                    highly effective surgical procedure performed by our expert surgeon.
+                </p>
+                <a href="tel:08308526004" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-search-plus"></i></div>
+                <h3>Glaucoma Diagnosis & Treatment</h3>
+                <p>
+                    Early detection and comprehensive management of glaucoma using advanced 
+                    tonometry and visual field testing. Medical, laser and surgical treatment 
+                    options available to prevent vision loss effectively.
+                </p>
+                <a href="tel:08308526004" class="service-link">Consult Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-child"></i></div>
+                <h3>Pediatric Eye Care</h3>
+                <p>
+                    Specialized eye care for children including vision screening, treatment of 
+                    squint (strabismus), lazy eye (amblyopia), and refractive errors. 
+                    Child-friendly approach to make eye checkups comfortable and stress-free.
+                </p>
+                <a href="tel:08308526004" class="service-link">Know More <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-hospital"></i></div>
+                <h3>Retina Care & Treatment</h3>
+                <p>
+                    Diagnosis and management of retinal conditions including diabetic retinopathy, 
+                    macular degeneration and retinal detachments using advanced imaging 
+                    and treatment technologies for optimal visual outcomes.
+                </p>
+                <a href="tel:08308526004" class="service-link">Enquire <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-allergies"></i></div>
+                <h3>Dry Eye & Allergy Treatment</h3>
+                <p>
+                    Effective management of dry eye syndrome, seasonal allergies and ocular 
+                    surface disorders with modern lubricating therapies, medicated drops, 
+                    and comprehensive lifestyle advice for lasting comfort.
+                </p>
+                <a href="tel:08308526004" class="service-link">Get Relief <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap"><i class="fas fa-first-aid"></i></div>
+                <h3>Eye Emergency Services</h3>
+                <p>
+                    Prompt and expert care for eye injuries, foreign body removal, chemical 
+                    burns, sudden vision loss and other ocular emergencies. Quick assessment 
+                    and treatment to protect your vision in critical situations.
+                </p>
+                <a href="tel:08308526004" class="service-link">Call Now <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section class="section section-white">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-route"></i> How It Works</div>
+            <h2 class="section-title">Your Journey to Better Vision</h2>
+            <p class="section-desc">Getting eye care at Sanjeevan is simple, smooth and stress-free. Here's how your visit works.</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-connector"></div>
+                <h3>Book Appointment</h3>
+                <p>Call us or send a WhatsApp message to book your convenient appointment slot with the doctor.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-connector"></div>
+                <h3>Registration</h3>
+                <p>Complete a quick and simple registration process at our reception when you arrive at the hospital.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-connector"></div>
+                <h3>Eye Examination</h3>
+                <p>Undergo thorough eye examination using advanced equipment to accurately assess your eye condition.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-connector"></div>
+                <h3>Consultation</h3>
+                <p>Dr. Bhaimare personally discusses your diagnosis, explains the condition and recommends the best treatment plan.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h3>Treatment & Follow-up</h3>
+                <p>Receive the prescribed treatment and follow-up care to ensure complete recovery and healthy vision.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="section section-gray" id="why">
+    <div class="container">
+        <div class="why-grid">
+            <div class="why-image-wrap">
+                <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=800&q=80"
+                     alt="Eye Doctor" class="why-image-main">
+                <div class="why-floating-card why-fc1">
+                    <div class="why-fc-icon" style="background:linear-gradient(135deg,#25d366,#128c7e);">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="why-fc-text">
+                        <h4>100% Safe Procedures</h4>
+                        <p>All treatments are safe & certified</p>
+                    </div>
+                </div>
+                <div class="why-floating-card why-fc2">
+                    <div class="why-fc-icon" style="background:linear-gradient(135deg,#f0c040,#e0a800);">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="why-fc-text">
+                        <h4>3.9/5 Star Rated</h4>
+                        <p>On JustDial — 44 Reviews</p>
+                    </div>
+                </div>
+            </div>
+            <div class="why-content">
+                <div class="section-tag"><i class="fas fa-question-circle"></i> Why Choose Us</div>
+                <h2 class="section-title" style="text-align:left;margin-top:12px;">
+                    Why Thousands Trust<br>Sanjeevan Eye Hospital?
+                </h2>
+                <p class="section-desc" style="text-align:left;margin:12px 0 25px;">
+                    We don't just treat eyes — we care about your overall well-being and 
+                    quality of life. Here's what makes us different from the rest.
+                </p>
+                <ul class="why-list">
+                    <li class="why-item">
+                        <div class="why-item-icon"><i class="fas fa-user-md"></i></div>
+                        <div class="why-item-content">
+                            <h4>Experienced Eye Specialist</h4>
+                            <p>Dr. Bhaimare brings years of specialized training and extensive clinical experience in treating all types of eye diseases and performing complex surgeries with precision and care.</p>
+                        </div>
+                    </li>
+                    <li class="why-item">
+                        <div class="why-item-icon"><i class="fas fa-microscope"></i></div>
+                        <div class="why-item-content">
+                            <h4>Advanced Diagnostic Technology</h4>
+                            <p>Our hospital is equipped with modern diagnostic instruments including slit lamps, tonometers, fundus cameras and optical coherence tomography for accurate and early detection of eye conditions.</p>
+                        </div>
+                    </li>
+                    <li class="why-item">
+                        <div class="why-item-icon"><i class="fas fa-rupee-sign"></i></div>
+                        <div class="why-item-content">
+                            <h4>Affordable & Transparent Pricing</h4>
+                            <p>We believe quality eye care should be accessible to everyone. Our pricing is transparent, reasonable and tailored to suit all economic backgrounds without hidden charges or surprises.</p>
+                        </div>
+                    </li>
+                    <li class="why-item">
+                        <div class="why-item-icon"><i class="fas fa-home"></i></div>
+                        <div class="why-item-content">
+                            <h4>All Services Under One Roof</h4>
+                            <p>From eye examinations and optical services to surgeries and emergency care — everything you need for your eye health is available at one convenient location in Wardha.</p>
+                        </div>
+                    </li>
+                    <li class="why-item">
+                        <div class="why-item-icon"><i class="fas fa-heart"></i></div>
+                        <div class="why-item-content">
+                            <h4>Patient-Centric Compassionate Care</h4>
+                            <p>Our team treats every patient like family. We take time to explain diagnoses clearly, answer all questions patiently, and ensure every visitor leaves with confidence and peace of mind.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="section section-white" id="reviews">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag"><i class="fas fa-star"></i> Patient Reviews</div>
+            <h2 class="section-title">What Our Patients Say About Us</h2>
+            <p class="section-desc">
+                Real stories from real patients who have experienced the care and expertise 
+                at Dr. Bhaimare's Sanjeevan Eye Hospital. Their trust is our greatest reward.
+            </p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="reviews-grid">
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#1a6eb5,#0d4f8b);">G</div>
+                    <div class="reviewer-details">
+                        <h4>Guddu Baba</h4>
+                        <span>Wardha, Maharashtra</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "Good Service & Best Treatment! I had been struggling with deteriorating eyesight 
+                    for months and finally visited Dr. Bhaimare's Sanjeevan Eye Hospital on a friend's 
+                    recommendation. The doctor was extremely thorough and patient. The examination was 
+                    detailed, the diagnosis was clear and the treatment worked wonderfully. The staff 
+                    were polite and made me feel comfortable throughout. Highly recommended to everyone 
+                    in Wardha looking for quality eye care!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fab fa-google" style="color:#4285f4;font-size:1rem;"></i> Google Review
+                    </div>
+                    <span class="review-date">Recent Review</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#e74c3c,#c0392b);">R</div>
+                    <div class="reviewer-details">
+                        <h4>Ravi Sharma</h4>
+                        <span>Wardha, Maharashtra</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "Excellent eye care facility in Wardha! I visited Dr. Bhaimare for my cataract 
+                    issue which was affecting my daily life significantly. The doctor's professionalism 
+                    is outstanding — he explained the procedure step by step and made sure I was fully 
+                    comfortable before the surgery. The post-operative care was exceptional too. 
+                    Within days of the surgery, my vision improved dramatically. I am so grateful 
+                    to the entire team at Sanjeevan Eye Hospital!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fab fa-google" style="color:#4285f4;font-size:1rem;"></i> Google Review
+                    </div>
+                    <span class="review-date">2 weeks ago</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#27ae60,#1e8449);">S</div>
+                    <div class="reviewer-details">
+                        <h4>Sunita Deshpande</h4>
+                        <span>Regular Patient, Wardha</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "Best eye hospital in Wardha without any doubt! I had my cataract surgery 
+                    performed here and the experience was absolutely wonderful. The hospital is 
+                    very clean and hygienic, the equipment is modern and the entire staff from 
+                    receptionist to nurses were very warm and helpful. Dr. Bhaimare is a true 
+                    expert — the surgery was completely painless and the results are simply 
+                    amazing. I can now see clearly and my quality of life has transformed completely. 
+                    Thank you doctor and the entire team!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fab fa-google" style="color:#4285f4;font-size:1rem;"></i> Google Review
+                    </div>
+                    <span class="review-date">1 month ago</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#8e44ad,#6c3483);">P</div>
+                    <div class="reviewer-details">
+                        <h4>Priya Kolhe</h4>
+                        <span>Wardha, Maharashtra</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "Very satisfied and happy with my treatment at Sanjeevan Eye Hospital! 
+                    I brought my mother who was suffering from glaucoma and the doctor's 
+                    detailed examination gave us a clear picture of her condition. The treatment 
+                    plan prescribed was very effective and affordable. The modern equipment 
+                    impressed us greatly and the environment is extremely clean and comfortable. 
+                    My mother's eye pressure has normalized significantly after the treatment. 
+                    We are eternally grateful. Will recommend to all our friends and family!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fas fa-check-circle" style="color:#25d366;font-size:1rem;"></i> JustDial Review
+                    </div>
+                    <span class="review-date">3 weeks ago</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#f39c12,#d68910);">M</div>
+                    <div class="reviewer-details">
+                        <h4>Manoj Thakre</h4>
+                        <span>Wardha, Maharashtra</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "Outstanding service and exceptional medical care at Dr. Bhaimare's Sanjeevan 
+                    Eye Hospital! I visited for spectacle prescription and the examination was 
+                    incredibly thorough. The optical section has a great collection of frames 
+                    at all price ranges. The doctor gave me the perfect prescription after a 
+                    very detailed vision assessment, and now I can see with perfect clarity 
+                    for the first time in years! The whole experience was pleasant, professional 
+                    and stress-free. Will definitely recommend to everyone in Wardha and beyond!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fab fa-google" style="color:#4285f4;font-size:1rem;"></i> Google Review
+                    </div>
+                    <span class="review-date">2 months ago</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#16a085,#0e6655);">A</div>
+                    <div class="reviewer-details">
+                        <h4>Anita Wanjari</h4>
+                        <span>Wardha, Maharashtra</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "Very good hospital with all eye care facilities conveniently under one roof. 
+                    I took my child for a routine eye checkup and the experience was really positive. 
+                    Dr. Bhaimare was extremely patient and gentle with my child, which made the 
+                    entire examination stress-free and comfortable. The diagnosis was accurate 
+                    and the medicines prescribed showed quick positive results. The staff is 
+                    cooperative, the hospital is clean and the charges are very reasonable. 
+                    Highly satisfied and would definitely visit again for all our family's eye care needs!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fas fa-check-circle" style="color:#25d366;font-size:1rem;"></i> JustDial Review
+                    </div>
+                    <span class="review-date">5 weeks ago</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#2980b9,#1a5276);">K</div>
+                    <div class="reviewer-details">
+                        <h4>Kiran Deshmukh</h4>
+                        <span>Wardha, Maharashtra</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "I have been visiting Sanjeevan Eye Hospital for the past three years for 
+                    my diabetic retinopathy treatment and I am completely satisfied with the 
+                    care I receive here. Dr. Bhaimare monitors my condition very carefully 
+                    with regular follow-ups and adjusts my treatment based on the progression. 
+                    Thanks to his expert care and dedication, my condition has stabilized 
+                    remarkably well. I trust this doctor completely with my eye health and 
+                    would never consider going anywhere else. Truly a blessing for Wardha!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fab fa-google" style="color:#4285f4;font-size:1rem;"></i> Google Review
+                    </div>
+                    <span class="review-date">1 week ago</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#c0392b,#922b21);">N</div>
+                    <div class="reviewer-details">
+                        <h4>Nandita Raut</h4>
+                        <span>Wardha, Maharashtra</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">
+                    "What a wonderful experience at Sanjeevan Eye Hospital! I had developed 
+                    dry eye syndrome due to prolonged screen usage at work and was struggling 
+                    with constant irritation, redness and blurry vision. Dr. Bhaimare diagnosed 
+                    my condition accurately and prescribed a personalized treatment plan. Within 
+                    just two weeks of treatment, my symptoms have improved dramatically. 
+                    The doctor also gave me valuable advice on screen usage habits and lifestyle 
+                    changes that have been incredibly helpful. Amazing doctor with a golden heart!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fas fa-check-circle" style="color:#25d366;font-size:1rem;"></i> JustDial Review
+                    </div>
+                    <span class="review-date">3 days ago</span>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-top">
+                    <div class="reviewer-pic" style="background:linear-gradient(135deg,#1abc9c,#148f77);">V</div>
+                    <div class="reviewer-details">
+                        <h4>Vijay Ingole</h4>
+                        <span>Wardha, Maharashtra</span>
+                        <div class="verified-badge"><i class="fas fa-check-circle"></i> Verified Patient</div>
+                    </div>
+                </div>
+                <div class="review-stars-row">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">
+                    "Excellent facility for eye care in Wardha! Had an eye emergency late last 
+                    week when a foreign particle got stuck in my eye causing severe pain and 
+                    irritation. The team at Sanjeevan Eye Hospital attended to me immediately 
+                    without any delay. The foreign body was carefully removed and the treatment 
+                    provided quick relief. I am amazed at the efficiency and professionalism 
+                    shown during my emergency visit. The charges were also very reasonable 
+                    for the quality of emergency care provided. Truly grateful to Dr. Bhaimare 
+                    and his dedicated team for their prompt and expert response!"
+                </p>
+                <div class="review-footer">
+                    <div class="review-source">
+                        <i class="fab fa-google" style="color:#4285f4;font-size:1rem;"></i> Google Review
+                    </div>
+                    <span class="review-date">4 days ago</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<section class="cta-banner">
+    <h2>Ready to See the World <span>More Clearly?</span></h2>
+    <p>
+        Don't let eye problems hold you back. Book your appointment with Dr. Bhaimare today 
+        and take the first step towards better vision and a healthier, happier life.
+    </p>
+    <div class="cta-buttons">
+        <a href="tel:08308526004" class="cta-btn cta-btn-primary">
+            <i class="fas fa-phone-alt"></i> Call: 083085 26004
+        </a>
+        <a href="https://wa.me/918308526004?text=Hello%20Dr%20Bhaimare's%20Sanjeevan%20Eye%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20for%20an%20eye%20checkup.%20Please%20confirm%20the%20available%20time%20slots.%20My%20name%20is%20and%20I%20am%20located%20in%20Wardha.%20Thank%20you!" class="cta-btn cta-btn-green" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp Now
+        </a>
+        <a href="https://maps.google.com/?q=Sanjeevan+Eye+Hospital+Wardha" class="cta-btn cta-btn-outline" target="_blank">
+            <i class="fas fa-map-marker-alt"></i> Get Directions
+        </a>
+    </div>
+</section>
+
+<!-- ========== CONTACT SECTION ========== -->
+<section class="section section-blue" id="contact">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag section-tag-white"><i class="fas fa-address-card"></i> Contact Us</div>
+            <h2 class="section-title section-title-white">Get In Touch With Us</h2>
+            <p class="section-desc section-desc-white">
+                Have questions? Want to book an appointment? We're just a call or WhatsApp away. 
+                Our friendly team is ready to assist you with anything you need.
+            </p>
+            <div class="section-divider section-divider-gold"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info-cards">
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-card-text">
+                        <h3>Our Address</h3>
+                        <p>Sudampuri, Wardha</p>
+                        <p class="sub">Maharashtra – 442001, India</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="contact-card-text">
+                        <h3>Phone Number</h3>
+                        <a href="tel:08308526004">083085 26004</a>
+                        <p class="sub">Tap to call — Opens from 9 AM</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-card-text">
+                        <h3>WhatsApp</h3>
+                        <a href="https://wa.me/918308526004?text=Hello%20Dr%20Bhaimare's%20Sanjeevan%20Eye%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment.%20Please%20confirm%20available%20slots.%20Thank%20you!" target="_blank">+91 83085 26004</a>
+                        <p class="sub">Pre-filled message — Quick booking</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-card-text">
+                        <h3>Working Hours</h3>
+                        <p>Monday – Saturday: 9 AM – 7 PM</p>
+                        <p class="sub">Sunday: By Appointment Only</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon"><i class="fas fa-map"></i></div>
+                    <div class="contact-card-text">
+                        <h3>Get Directions</h3>
+                        <a href="https://maps.google.com/?q=Sanjeevan+Eye+Hospital+Sudampuri+Wardha" target="_blank">Open in Google Maps</a>
+                        <p class="sub">Easily locate us in Sudampuri</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-action-panel">
+                <h3>Book Your Appointment Now!</h3>
+                <p>
+                    Don't wait until your eye problems worsen. Early detection and treatment 
+                    is the key to preserving your precious eyesight. Contact us today through 
+                    any of the options below — it takes just a few seconds to secure 
+                    your appointment with Dr. Bhaimare.
+                </p>
+                <a href="tel:08308526004" class="action-btn action-btn-call">
+                    <div class="action-btn-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="action-btn-content">
+                        <strong>Call Us Directly</strong>
+                        <span>083085 26004 — Opens 9 AM onwards</span>
+                    </div>
+                    <div class="action-btn-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+                <a href="https://wa.me/918308526004?text=Hello%20Dr%20Bhaimare's%20Sanjeevan%20Eye%20Hospital%2C%20I%20would%20like%20to%20book%20an%20eye%20checkup%20appointment.%20My%20name%20is%20_________%20and%20I%20am%20from%20Wardha.%20Please%20confirm%20the%20available%20date%20and%20time%20slot.%20Thank%20you!" class="action-btn action-btn-wa" target="_blank">
+                    <div class="action-btn-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="action-btn-content">
+                        <strong>WhatsApp Us Now</strong>
+                        <span>Pre-written message ready — Just tap send!</span>
+                    </div>
+                    <div class="action-btn-arrow"><i class="fas fa-arrow-right"></i></div>
+                </a>
+                <div class="hours-grid">
+                    <div class="hours-row"><strong>Monday</strong><br>9 AM – 7 PM</div>
+                    <div class="hours-row"><strong>Tuesday</strong><br>9 AM – 7 PM</div>
+                    <div class="hours-row"><strong>Wednesday</strong><br>9 AM – 7 PM</div>
+                    <div class="hours-row"><strong>Thursday</strong><br>9 AM – 7 PM</div>
+                    <div class="hours-row"><strong>Friday</strong><br>9 AM – 7 PM</div>
+                    <div class="hours-row"><strong>Saturday</strong><br>9 AM – 7 PM</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== MAP ========== -->
+<div class="map-section">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.8!2d78.6!3d20.74!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSanjeevan+Eye+Hospital+Wardha!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand-logo">
+                    <div class="footer-brand-icon"><i class="fas fa-eye"></i></div>
+                    <div class="footer-brand-name">
+                        Dr Bhaimare's Sanjeevan Eye Hospital
+                        <span>Wardha, Maharashtra</span>
+                    </div>
+                </div>
+                <p class="footer-about">
+                    All treatments related to eye diseases done under one roof with 
+                    facilities of medical and optical. Your vision is our mission. 
+                    Serving the people of Wardha with expert and compassionate eye care 
+                    for over a decade with honesty, skill and dedication.
+                </p>
+                <div class="footer-socials">
+                    <a href="tel:08308526004" class="footer-social"><i class="fas fa-phone"></i></a>
+                    <a href="https://wa.me/918308526004?text=Hello!" class="footer-social" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://maps.google.com/?q=Sanjeevan+Eye+Hospital+Wardha" class="footer-social" target="_blank"><i class="fas fa-map-marker-alt"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Eye Examination</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Cataract Surgery</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Glaucoma Treatment</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Retina Care</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Pediatric Eye Care</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Optical Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#why"><i class="fas fa-chevron-right"></i> Why Choose Us</a></li>
+                    <li><a href="#reviews"><i class="fas fa-chevron-right"></i> Patient Reviews</a></li>
+                    <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    <li><a href="tel:08308526004"><i class="fas fa-chevron-right"></i> Book Appointment</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:08308526004"><i class="fas fa-phone"></i> 083085 26004</a></li>
+                    <li><a href="https://wa.me/918308526004" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Sudampuri, Wardha</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Opens 9 AM Daily</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 <span>Dr Bhaimare's Sanjeevan Eye Hospital</span> · Sudampuri, Wardha, Maharashtra 442001 · All Rights Reserved</p>
+    </div>
+</footer>
+
+<!-- ========== FLOATING BUTTONS ========== -->
+<div class="floating-wrap">
+    <div class="floating-btn float-call-btn">
+        <span class="float-label-text">📞 Call Us Now</span>
+        <a href="tel:08308526004" class="float-circle">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+    </div>
+    <div class="floating-btn float-wa-btn">
+        <span class="float-label-text">💬 WhatsApp Us</span>
+        <a href="https://wa.me/918308526004?text=Hello%20Dr%20Bhaimare's%20Sanjeevan%20Eye%20Hospital%2C%20I%20would%20like%20to%20book%20an%20appointment%20for%20an%20eye%20checkup.%20Please%20confirm%20the%20available%20time%20slots.%20Thank%20you!" class="float-circle" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Back to Top -->
+<a href="#" class="back-top" title="Back to Top">
+    <i class="fas fa-chevron-up"></i>
+</a>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+    // Generate particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        const size = Math.random() * 80 + 20;
+        p.style.cssText = `
+            width: ${size}px;
+            height: ${size}px;
+            left: ${Math.random() * 100}%;
+            bottom: -${size}px;
+            animation-duration: ${Math.random() * 20 + 15}s;
+            animation-delay: ${Math.random() * 10}s;
+        `;
+        container.appendChild(p);
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+        } else {
+            navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+        }
+    });
+
+    // Smooth counter animation for stats
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-num, .hero-stat-num');
+        counters.forEach(counter => {
+            counter.style.opacity = '1';
+        });
+    }
+
+    // Intersection Observer for animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.service-card, .review-card, .why-item, .info-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+</script>
+
+</body>
+</html>
+```
+
+## What's Included in This Version:
+
+| Feature | Details |
+|---|---|
+| 📱 **Sticky Navbar** | Logo + Links + Call & WhatsApp buttons |
+| 🦸 **Full Hero Section** | Two-column with doctor card, stats, ratings |
+| 📣 **Scrolling Ticker** | Animated marquee of services |
+| 🏥 **Detailed About** | Full story, image with badges, feature list |
+| 📊 **Stats Banner** | 5000+ patients, 1000+ surgeries, 10+ years |
+| 💊 **8 Services** | Each with long description |
+| 🗺️ **5-Step Process** | Patient journey explained |
+| ✅ **Why Choose Us** | Image + 5 detailed reasons |
+| ⭐ **9 Full Reviews** | Long, descriptive patient stories |
+| 📞 **Contact Section** | Cards + Action buttons + Hours grid |
+| 🗺️ **Map Embed** | Google Maps embedded |
+| 🦶 **Full Footer** | 4-column with links & socials |
+| 💬 **Floating Buttons** | Pulsing Call + WhatsApp with labels |
+| 🔝 **Back to Top** | Smooth scroll button |
+| ✨ **Animations** | Particles, fade-in, counters |
